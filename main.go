@@ -18,6 +18,13 @@ func showMenu () {
 
 func main() {
 
+	defer func ()  {
+		if r := recover(); r!= nil {
+			fmt.Println("Error,", r)
+		}
+		
+	}()
+
 	fmt.Println("\n---KONVERSI SUHU---")
 
 
@@ -41,11 +48,11 @@ func main() {
 		fmt.Println("--Hasil Konversi Celcius ke Reamur :", r)
 
 	case "3":
-		k := c + 237.15
+		k := c + 273.15
 		fmt.Println("--Hasil Konversi Celcius ke Kelvin :", k)
 
 	default :
-	fmt.Println("tidak ada pilihan")
+	panic("Pilihan tidak ada.")
 		
 	}
 	
