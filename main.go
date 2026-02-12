@@ -1,10 +1,13 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 func showMenu () {
 	MAIN_MENU := []string{
-		"Fahrenhet",
+		"Fahrenheit",
 		"Reamur",
 		"Kelvin",
 	}
@@ -16,18 +19,19 @@ func showMenu () {
 	}
 }
 
-func main() {
+func remenu ()  {
+		REMENU := []string {
+			"Kembali ke Input",
+			"Akhiri Program",
+		}
 
-	defer func ()  {
-		if r := recover(); r!= nil {
-			fmt.Println("Error,", r)
+		for x := range REMENU{
+			fmt.Printf("%d. %s\n", x+1, REMENU[x])
 		}
 		
-	}()
+	}
 
-	fmt.Println("\n---KONVERSI SUHU---")
-
-
+func start () {
 	var c float64
 	fmt.Print("\nMasukkan Suhu (c) : ")
 	fmt.Scanln(&c)
@@ -35,14 +39,14 @@ func main() {
 	showMenu()
 
 	var code string
-	fmt.Print("Masukkan pilihan: ")
+	fmt.Print("\nMasukkan pilihan: ")
 	fmt.Scanln(&code)
 
 	switch code {
 	case "1":
 		f := (9.0/5.0)*c +32
 		fmt.Println("--Hasil Konversi Celcius ke Fahrenheit :", f)
-
+		
 	case "2":
 		r := (4.0/5.0)*c
 		fmt.Println("--Hasil Konversi Celcius ke Reamur :", r)
@@ -55,12 +59,49 @@ func main() {
 	panic("Pilihan tidak ada.")
 		
 	}
+
+	fmt.Println()
+
+	remenu()
+
+	var reCode string
+	fmt.Print("\nMasukkan pilihan: ")
+	fmt.Scanln(&reCode)
+
+
+
+	switch reCode {
+	case "1":
+		start()
+
+	case "2":
+		fmt.Println("Mengakhiri program...")
+		os.Exit(0)
 	
+	default:
+		panic("Pilihan tidak ada.")
 
-	
+
+	}
 
 
 
-	
+}
+
+
+func main() {
+
+	defer func ()  {
+		if r := recover(); r!= nil {
+			fmt.Println("Error,", r)
+		}
+		
+	}()
+
+	 
+	fmt.Println("\n---KONVERSI SUHU---")
+
+	start()
+
 
 }
